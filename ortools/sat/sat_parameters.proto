@@ -499,6 +499,23 @@ message SatParameters {
   optional int32 max_presolve_iterations = 138 [default = 3];
 
   // Whether we presolve the cp_model before solving it.
+  //
+  // When enabled (default), the solver applies a series of model
+  // transformations before solving: fixing variables, removing redundant
+  // constraints, tightening domains, substituting variables, etc. This
+  // typically reduces the model size significantly and speeds up solving.
+  // The solution is automatically mapped back to the original model space
+  // via a postsolve step.
+  //
+  // Disabling this can be useful for debugging (e.g., to isolate whether a
+  // bug is in the presolve or the core solver), or when the model is already
+  // very tight and the presolve overhead is not worth it.
+  //
+  // Related parameters:
+  //  - cp_model_use_sat_presolve: controls the SAT-level presolve pass.
+  //  - max_presolve_iterations: controls the number of presolve iterations.
+  //  - stop_after_presolve: stops the solver right after presolve.
+  //  - remove_fixed_variables_early: remaps variables after initial copy.
   optional bool cp_model_presolve = 86 [default = true];
 
   // How much effort do we spend on probing. 0 disables it completely.
